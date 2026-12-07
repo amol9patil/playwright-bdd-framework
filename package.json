@@ -55,7 +55,7 @@
     "lint-staged": "^17.6.2",
     "playwright-bdd": "^9.2.1",
     "prettier": "^3.10.1",
-    "reporting-labs": "^0.6.24",
+    "reporting-labs": "^0.6.26",
     "typescript": "6.0",
     "typescript-eslint": "^8.74.0"
   },
