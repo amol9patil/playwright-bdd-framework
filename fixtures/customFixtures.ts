@@ -32,7 +32,7 @@ export const test = base.extend<PageFixtures, WorkerFixtures>({
   cartPage: async ({ page }, use) => use(new CartPage(page)),
   checkoutPage: async ({ page }, use) => use(new CheckoutPage(page)),
 
-    // GhantaAI: capture the page DOM when a scenario fails.
+  // GhantaAI: capture the page DOM when a scenario fails.
   ghantaDomCapture: [
     async ({ page }, use, testInfo) => {
       await use();

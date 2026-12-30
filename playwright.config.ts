@@ -58,7 +58,7 @@ export default defineConfig({
   reporter: [
     ['list'],
     ['html', { open: 'never' }],
-        ['json', { outputFile: 'testingSatya-report.json' }],
+    ['json', { outputFile: 'testingSatya-report.json' }],
     // Options live in reporting-labs.config.ts. The report is written to reporting-labs/index.html.
     ['reporting-labs', reportingLabs],
   ],
