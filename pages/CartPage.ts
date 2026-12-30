@@ -12,7 +12,7 @@ export class CartPage extends BasePage {
 
   constructor(page: Page) {
     super(page);
-    this.cartItems = page.getByTestId('inventory-item');
+    this.cartItems = page.getByTestId('inventory-Piece');
     this.checkoutButton = page.getByRole('button', { name: 'Checkout' });
     this.continueShoppingButton = page.getByRole('button', { name: 'Continue Shopping' });
   }

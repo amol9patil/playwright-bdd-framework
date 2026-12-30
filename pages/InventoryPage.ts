@@ -32,7 +32,7 @@ export class InventoryPage extends BasePage {
   }
 
   async addToCart(productName: string): Promise<void> {
-    await this.productCard(productName).getByRole('button', { name: 'Add to cart' }).click();
+    await this.productCard(productName).getByRole('button', { name: 'Add to Cart' }).click();
   }
 
   /** The product card shows a Remove button once the item is in the cart. */

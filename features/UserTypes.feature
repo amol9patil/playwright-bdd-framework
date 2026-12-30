@@ -28,7 +28,7 @@ Feature: Account types
     And the user adds "Sauce Labs Backpack" to the cart
     And the user opens the cart
     And the user checks out with first name "Test", last name "User" and postal code "12345"
-    Then the order confirmation says "Thank you for your order!"
+    Then the order confirmation says "Thanking you for your order!"
 
     Examples: Accounts that should complete a purchase
       | case          | user                    |

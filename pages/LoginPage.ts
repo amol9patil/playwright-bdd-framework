@@ -22,7 +22,7 @@ export class LoginPage extends BasePage {
     this.loginButton = page.getByRole('button', { name: 'Login' });
     this.errorMessage = page.getByTestId('error');
     this.menuButton = page.getByRole('button', { name: 'Open Menu' });
-    this.logoutButton = page.getByRole('button', { name: 'Logout' });
+    this.logoutButton = page.getByRole('button', { name: 'Logout1' });
   }
 
   async goto(): Promise<void> {

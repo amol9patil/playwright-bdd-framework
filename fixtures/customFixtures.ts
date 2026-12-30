@@ -19,6 +19,7 @@ type PageFixtures = {
   inventoryPage: InventoryPage;
   cartPage: CartPage;
   checkoutPage: CheckoutPage;
+  ghantaDomCapture: void;
 };
 
 type WorkerFixtures = {
@@ -30,6 +31,30 @@ export const test = base.extend<PageFixtures, WorkerFixtures>({
   inventoryPage: async ({ page }, use) => use(new InventoryPage(page)),
   cartPage: async ({ page }, use) => use(new CartPage(page)),
   checkoutPage: async ({ page }, use) => use(new CheckoutPage(page)),
+
+    // GhantaAI: capture the page DOM when a scenario fails.
+  ghantaDomCapture: [
+    async ({ page }, use, testInfo) => {
+      await use();
+
+      if (testInfo.status !== testInfo.expectedStatus) {
+        try {
+          const html = await page.content();
+
+          await testInfo.attach('ghanta-dom', {
+            body: Buffer.from(html, 'utf-8'),
+            contentType: 'text/html',
+          });
+        } catch (error) {
+          await testInfo.attach('ghanta-dom-capture-error', {
+            body: Buffer.from(String(error), 'utf-8'),
+            contentType: 'text/plain',
+          });
+        }
+      }
+    },
+    { auto: true },
+  ],
 
   // Logs in through the UI once per worker, in a throwaway browser context, and keeps the
   // session (Playwright's storageState). Scenarios that need a logged-in user load it instead
